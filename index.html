@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المنظومة المدرسية</title>
+<style>
+:root{--navy:#18384a;--teal:#159b91;--bg:#f3f6fa;--ink:#243746;--muted:#738391;--line:#e6edf2;--white:#fff;--shadow:0 8px 24px #19394b0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(110deg,#18384a,#159b91);color:white;padding:22px 26px}
+.top{max-width:1400px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand h1{font-size:22px;margin:0 0 7px}.brand p{margin:0;color:#d8efed;font-size:12px}
+.pill{border:1px solid #ffffff55;padding:9px 13px;border-radius:30px;font-size:12px}
+.layout{max-width:1400px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:230px 1fr;gap:20px}
+aside,.panel,.stat{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+aside{padding:12px;height:max-content;position:sticky;top:12px}
+.nav{width:100%;border:0;background:white;text-align:right;padding:13px 12px;border-radius:10px;color:#526573;font:inherit;cursor:pointer;margin:2px 0}
+.nav.active,.nav:hover{background:#e9f7f5;color:#087d76;font-weight:bold}
+.nav small{display:block;color:#91a0aa;font-size:10px;margin-top:4px}
+main{min-width:0}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 18px}.pagehead h2{font-size:21px;margin:0}.pagehead p{font-size:12px;color:var(--muted);margin:6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.stat{padding:17px;border-right:4px solid var(--teal)}.stat:nth-child(2){border-right-color:#e59a35}.stat:nth-child(3){border-right-color:#4b9ed1}.stat:nth-child(4){border-right-color:#9863b4}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:10px}
+.panel{padding:18px;margin-bottom:16px}.panel h3{margin:0 0 14px;font-size:16px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+input,select{font:inherit;border:1px solid #dce5eb;border-radius:9px;padding:10px 12px;background:white;min-width:150px;color:var(--ink)}
+input[type=search]{flex:1;min-width:200px}
+button.primary,.btn{border:0;border-radius:9px;background:var(--teal);color:white;padding:10px 15px;font:inherit;cursor:pointer}
+button.secondary{background:#edf3f6;color:#425766;border:0;border-radius:9px;padding:10px 14px;cursor:pointer;font:inherit}
+table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:right;font-size:13px}th{background:#f6f9fb;color:#617482;font-weight:bold}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f7f2;color:#13816d;font-size:11px}.tag.warn{background:#fff4e5;color:#b87517}.tag.bad{background:#ffeded;color:#b64c4c}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.muted{color:var(--muted);font-size:12px;line-height:1.8}.notice{background:#fff8e9;border:1px solid #f3dfb5;padding:12px;border-radius:10px;color:#76551d;font-size:12px;line-height:1.8}
+.hidden{display:none!important}.empty{text-align:center;color:var(--muted);padding:28px}
+.modal{position:fixed;inset:0;background:#102b3b88;display:grid;place-items:center;padding:18px;z-index:10}.dialog{background:white;border-radius:15px;padding:20px;width:min(480px,100%);box-shadow:0 20px 60px #0003}.dialog h3{margin-top:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid label{font-size:12px;color:#617482}.formgrid input,.formgrid select{width:100%;margin-top:5px}.actions{display:flex;gap:8px;justify-content:flex-start;margin-top:15px}
+footer{text-align:center;color:#93a0aa;font-size:11px;padding:18px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:static;display:grid;grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:480px){header{padding:18px}.top{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><h1>المنظومة المدرسية</h1><p>إدارة الطلاب والحضور والدرجات والسجلات المدرسية</p></div><div class="pill">لوحة الإدارة · نسخة واجهة أولية</div></div></header>
+<div class="layout">
+<aside>
+<button class="nav active" data-page="home">الرئيسية <small>ملخص المدرسة</small></button>
+<button class="nav" data-page="students">إدارة الطلاب <small>إضافة وتعديل وقوائم</small></button>
+<button class="nav" data-page="attendance">الحضور والغياب <small>السجلات اليومية</small></button>
+<button class="nav" data-page="grades">الدرجات الشهرية <small>نتائج الطلاب</small></button>
+<button class="nav" data-page="behavior">السلوك والملاحظات <small>سجل الملاحظات</small></button>
+<button class="nav" data-page="qr">رموز QR <small>الحضور وملف الطالب</small></button>
+<button class="nav" data-page="reports">التقارير والأرشيف <small>تقارير السنوات</small></button>
+<button class="nav" data-page="settings">الإعدادات والنسخ الاحتياطي <small>إعدادات المنظومة</small></button>
+</aside>
+<main>
+<section id="home" class="page">
+<div class="pagehead"><div><h2>لوحة التحكم الرئيسية</h2><p>نظرة عامة على بيانات المدرسة</p></div><span class="tag warn">بيانات تجريبية</span></div>
+<div class="stats"><div class="stat"><span>إجمالي الطلاب</span><strong id="countStudents">3</strong></div><div class="stat"><span>الصفوف الدراسية</span><strong>7</strong></div><div class="stat"><span>حضور اليوم</span><strong>—</strong></div><div class="stat"><span>غياب اليوم</span><strong>—</strong></div></div>
+<div class="grid2"><div class="panel"><h3>الوصول السريع</h3><div class="toolbar"><button class="primary" onclick="showPage('students')">إدارة الطلاب</button><button class="secondary" onclick="showPage('attendance')">سجل الحضور</button><button class="secondary" onclick="showPage('reports')">التقارير</button></div><p class="muted">ابدأ بإضافة بيانات الطلاب ثم اربط سجلات الحضور والدرجات بمعرّف الطالب الثابت.</p></div><div class="panel"><h3>تنبيه مهم</h3><div class="notice">هذه نسخة أولية للواجهة والتفاعل المحلي. لم يتم ربطها بعد بقاعدة Firebase أو نقل بيانات منظومتك الحالية. لا تدخل فيها بيانات حقيقية قبل إتمام الربط والاختبار.</div></div></div>
+</section>
+<section id="students" class="page hidden">
+<div class="pagehead"><div><h2>إدارة الطلاب</h2><p>قائمة الطلاب وإضافة طالب جديد</p></div><button class="primary" onclick="openModal()">＋ إضافة طالب</button></div>
+<div class="panel"><div class="toolbar"><input id="search" type="search" placeholder="ابحث باسم الطالب أو رقمه..." oninput="renderStudents()"><select id="classFilter" onchange="renderStudents()"><option value="">كل الصفوف</option><option>الصف الأول</option><option>الصف الثاني</option><option>الصف الثالث</option><option>الصف الرابع</option><option>الصف الخامس</option><option>الصف السادس</option><option>الصف السابع</option><option>الصف الثامن</option><option>الصف التاسع</option></select><button class="secondary" onclick="exportStudents()">تصدير CSV</button></div>
+<div class="tablewrap"><table><thead><tr><th>المعرّف الثابت</th><th>اسم الطالب</th><th>الصف</th><th>الشعبة</th><th>الإجراء</th></tr></thead><tbody id="studentsBody"></tbody></table></div></div>
+</section>
+<section id="attendance" class="page hidden"><div class="pagehead"><div><h2>الحضور والغياب والتأخير</h2><p>سجلات الحضور اليومية</p></div></div><div class="panel"><div class="notice">سيتم ربط هذه الصفحة بسجلات الحضور الحالية في Firebase بعد مراجعة بنية قاعدة البيانات، حتى لا تتكرر السجلات أو تضيع البيانات القديمة.</div><div class="toolbar" style="margin-top:14px"><input type="date" id="attDate"><select><option>كل الحالات</option><option>حاضر</option><option>غائب</option><option>متأخر</option></select></div><div class="empty">لا توجد سجلات حقيقية محمّلة في هذه النسخة.</div></div></section>
+<section id="grades" class="page hidden"><div class="pagehead"><div><h2>الدرجات الشهرية</h2><p>درجات المواد حسب الطالب والسنة الدراسية</p></div></div><div class="panel"><div class="notice">يُنشأ سجل الدرجة مرتبطًا بمعرّف الطالب ومعرّف المادة والسنة الدراسية، وليس باسم الطالب فقط.</div><div class="empty">بانتظار ربط قاعدة البيانات وتعريف المواد والاختبارات.</div></div></section>
+<section id="behavior" class="page hidden"><div class="pagehead"><div><h2>السلوك والملاحظات</h2><p>سجل فردي وجماعي مع تاريخ وتوثيق المستخدم</p></div></div><div class="panel"><div class="notice">كل ملاحظة ستُحفظ كسجل مستقل مرتبط بالطالب، مع نوع الملاحظة وتاريخها واسم الموظف الذي سجلها.</div><div class="empty">بانتظار ربط قاعدة البيانات.</div></div></section>
+<section id="qr" class="page hidden"><div class="pagehead"><div><h2>رموز QR</h2><p>رمز منفصل للحضور ورمز لصفحة ولي الأمر</p></div></div><div class="grid2"><div class="panel"><h3>QR الحضور</h3><p class="muted">يستخدم عند بوابة المدرسة لتسجيل الحضور من خلال جهاز أو حساب موظف مخوّل.</p><span class="tag">تسجيل حضور</span></div><div class="panel"><h3>QR ملف الطالب</h3><p class="muted">يفتح صفحة عامة للطالب عبر رمز عشوائي قابل للإلغاء والتغيير.</p><span class="tag warn">عرض عام — يحتاج تحديد البيانات المنشورة</span></div></div><div class="notice">لن نضع بيانات الدرجات أو السلوك في صفحة عامة قبل تثبيت سياسة العرض وحماية الوصول. مسح QR لا يمنح أي صلاحية لتعديل البيانات.</div></section>
+<section id="reports" class="page hidden"><div class="pagehead"><div><h2>التقارير والأرشيف</h2><p>تقارير الطلاب والصفوف والسنوات الدراسية</p></div></div><div class="panel"><h3>التقارير المخطط ربطها</h3><ul class="muted"><li>كشف شهري لكل طالب: التاريخ واليوم والحالة.</li><li>كشف حضور وغياب وتأخير لكل صف وشعبة.</li><li>كشف درجات شهري حسب المادة.</li><li>أرشيف مستقل لكل سنة دراسية.</li></ul><div class="notice">لن يتم حذف سجلات السنوات السابقة تلقائيًا. الأرشفة والنسخ الاحتياطي يسبقان أي عملية تنظيف.</div></div></section>
+<section id="settings" class="page hidden"><div class="pagehead"><div><h2>الإعدادات والنسخ الاحتياطي</h2><p>إعدادات المدرسة وحماية البيانات</p></div></div><div class="panel"><h3>الإعدادات المقترحة</h3><div class="grid2"><label>المنطقة الزمنية<br><input value="Africa/Tripoli" disabled></label><label>وقت احتساب التأخير<br><input value="08:15" disabled></label></div><p class="muted">ستكون هذه الإعدادات قابلة للتعديل من حساب المدير بعد الربط.</p><button class="secondary" onclick="backupLocal()">تنزيل نسخة من بيانات هذه الواجهة</button><p class="muted">هذه النسخة تشمل بيانات الطلاب التجريبية المضافة محليًا فقط، وليست نسخة احتياطية من Firebase.</p></div></section>
+</main></div>
+<footer>المنظومة المدرسية · واجهة أولية قابلة للتطوير والربط</footer>
+<div id="modal" class="modal hidden"><div class="dialog"><h3>إضافة طالب</h3><div class="formgrid"><label>اسم الطالب<input id="newName" placeholder="الاسم الرباعي"></label><label>الصف<select id="newClass"><option>الصف الأول</option><option>الصف الثاني</option><option>الصف الثالث</option><option>الصف الرابع</option><option>الصف الخامس</option><option>الصف السادس</option><option>الصف السابع</option><option>الصف الثامن</option><option>الصف التاسع</option></select></label><label>الشعبة<input id="newSection" placeholder="مثلاً أ"></label><label>رقم المقعد<input id="newSeat" placeholder="اختياري"></label></div><div class="actions"><button class="primary" onclick="addStudent()">حفظ محلي</button><button class="secondary" onclick="closeModal()">إلغاء</button></div></div></div>
+<script>
+const starter=[
+{id:"DEMO-001",name:"طالب تجريبي أول",cls:"الصف الثالث",section:"أ",seat:"1"},
+{id:"DEMO-002",name:"طالب تجريبي ثانٍ",cls:"الصف الخامس",section:"ب",seat:"2"},
+{id:"DEMO-003",name:"طالب تجريبي ثالث",cls:"الصف التاسع",section:"أ",seat:"3"}
+];
+let students=[];try{students=JSON.parse(localStorage.getItem("school_demo_students")||"null")||starter}catch(e){students=starter}
+function save(){localStorage.setItem("school_demo_students",JSON.stringify(students));document.getElementById("countStudents").textContent=students.length}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="students")renderStudents()}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function renderStudents(){let q=(document.getElementById("search").value||"").trim().toLowerCase(),c=document.getElementById("classFilter").value;let rows=students.filter(s=>(!q||(s.name+" "+s.id).toLowerCase().includes(q))&&(!c||s.cls===c));document.getElementById("studentsBody").innerHTML=rows.map(s=>`<tr><td>${esc(s.id)}</td><td>${esc(s.name)}</td><td>${esc(s.cls)}</td><td>${esc(s.section||"—")}</td><td><button class="secondary" onclick="removeStudent('${s.id}')">حذف تجريبي</button></td></tr>`).join("")||'<tr><td colspan="5" class="empty">لا توجد نتائج</td></tr>';save()}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openModal(){document.getElementById("modal").classList.remove("hidden")}
+function closeModal(){document.getElementById("modal").classList.add("hidden")}
+function addStudent(){let name=document.getElementById("newName").value.trim();if(!name){alert("اكتب اسم الطالب");return}let id="DEMO-"+Date.now().toString(36).toUpperCase();students.push({id,name,cls:document.getElementById("newClass").value,section:document.getElementById("newSection").value.trim(),seat:document.getElementById("newSeat").value.trim()});save();renderStudents();closeModal();document.getElementById("newName").value=""}
+function removeStudent(id){if(!confirm("حذف هذا الطالب من بيانات الواجهة التجريبية؟"))return;students=students.filter(s=>s.id!==id);save();renderStudents()}
+function exportStudents(){let csv="المعرف,اسم الطالب,الصف,الشعبة,رقم المقعد\n"+students.map(s=>[s.id,s.name,s.cls,s.section,s.seat].map(v=>'"'+String(v||"").replace(/"/g,'""')+'"').join(",")).join("\n");download("\ufeff"+csv,"students-demo.csv","text/csv;charset=utf-8")}
+function backupLocal(){download(JSON.stringify({type:"demo-only",students},null,2),"school-demo-backup.json","application/json")}
+function download(content,name,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+save();renderStudents();document.getElementById("attDate").value=new Date().toISOString().slice(0,10);
+</script>
+</body></html>
