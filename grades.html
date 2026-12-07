@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>الدرجات الشهرية | سحابة المدرسة</title>
+<style>
+:root{
+ --bg:#f3f6fb;--surface:#fff;--surface2:#f8fafc;--ink:#172235;--muted:#718096;
+ --line:#e5eaf2;--primary:#4263eb;--primary2:#304dcc;
+ --shadow:0 12px 35px rgba(24,39,75,.07);--radius:18px
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#6482ff,#25b8a6);display:grid;place-items:center;color:#fff;font-size:20px;font-weight:800}
+.brand strong{display:block;font-size:15px}
+.brand small{color:var(--muted);font-size:11px}
+.status-pill{background:#e9f8f2;color:#13845e;border-radius:30px;padding:7px 12px;font-size:11px;font-weight:700}
+.content{padding:28px 30px 50px;max-width:1280px;margin:auto}
+.page-head{margin-bottom:22px}
+.page-head h1{font-size:24px;margin:0 0 6px}
+.page-head p{color:var(--muted);margin:0;font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.toolbar{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:15px}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:11px;color:#65748a;font-weight:700}
+.field{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;color:var(--ink);font-size:12px;min-width:0;outline:none;width:100%}
+.field:focus{border-color:#8ca0ff;box-shadow:0 0 0 3px #4263eb18}
+.muted{color:var(--muted);font-size:12px}
+.btn{border:0;border-radius:11px;padding:10px 16px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.2s}
+.btn-primary{background:var(--primary);color:white}
+.btn-primary:hover{background:var(--primary2)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{background:#f7f9fc;color:#75839a;font-size:11px;font-weight:700;text-align:right;padding:13px 15px}
+td{padding:13px 15px;border-top:1px solid #f0f2f6;font-size:12px}
+tr:hover td{background:#fbfcff}
+.empty{text-align:center;color:var(--muted);padding:35px;font-size:12px}
+.toast{position:fixed;bottom:22px;left:22px;background:#14233a;color:white;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:200;font-size:12px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:760px){.topbar{padding:0 15px}.content{padding:20px 14px 35px}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand">
+  <div class="brand-mark">م</div>
+  <div><strong id="schoolBrand">سحابة المدرسة</strong><small>صفحة مستقلة — الدرجات الشهرية</small></div>
+ </div>
+ <span class="status-pill">● متزامن محليًا</span>
+</header>
+
+<main class="content">
+ <section class="page-head">
+  <h1>الدرجات الشهرية</h1>
+  <p>تسجيل نتائج الاختبارات الشهرية لكل طالب ومادة وحفظها مباشرة في قاعدة البيانات المحلية</p>
+ </section>
+
+ <div class="card">
+  <div class="toolbar">
+   <div class="form-group" style="min-width:230px;flex:1">
+    <label>ابحث عن الطالب بالاسم</label>
+    <input class="field" id="gradeStudentSearch" list="gradeStudentOptions" placeholder="اكتب اسم الطالب للبحث">
+    <datalist id="gradeStudentOptions"></datalist>
+   </div>
+   <div class="form-group" style="min-width:190px">
+    <label>المادة</label>
+    <select class="field" id="gradeSubject"><option value="">اختر المادة</option></select>
+   </div>
+   <div class="form-group" style="min-width:170px">
+    <label>الشهر الدراسي</label>
+    <input class="field" id="gradeMonth" placeholder="مثال: أكتوبر">
+   </div>
+   <div class="form-group" style="min-width:190px">
+    <label>حالة الاختبار</label>
+    <select class="field" id="gradeStatus">
+     <option value="present">أدى الاختبار</option>
+     <option value="absent">غائب – لا يوجد اختبار</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="form-grid" style="margin-top:12px">
+   <div class="form-group"><label>الاختبار الأول (اختياري)</label><input class="field" id="grade1" type="number" min="0" step="0.5" placeholder="الدرجة"></div>
+   <div class="form-group"><label>الاختبار الثاني (اختياري)</label><input class="field" id="grade2" type="number" min="0" step="0.5" placeholder="الدرجة"></div>
+   <div class="form-group"><label>الاختبار الثالث (اختياري)</label><input class="field" id="grade3" type="number" min="0" step="0.5" placeholder="الدرجة"></div>
+  </div>
+
+  <p class="muted" style="font-size:11px;margin-top:12px">يمكن إدخال درجة اختبار واحد أو اختبارين أو ثلاثة. اترك الخانات غير المستخدمة فارغة. وإذا كان الطالب غائبًا اختر «غائب – لا يوجد اختبار».</p>
+  <button class="btn btn-primary" onclick="saveGrade()">حفظ النتيجة</button>
+
+  <div class="table-wrap" style="margin-top:18px">
+   <table>
+    <thead>
+     <tr><th>الطالب</th><th>المادة</th><th>الشهر</th><th>الحالة</th><th>الاختبار الأول</th><th>الاختبار الثاني</th><th>الاختبار الثالث</th><th>المجموع</th></tr>
+    </thead>
+    <tbody id="gradesTableBody"></tbody>
+   </table>
+  </div>
+ </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='school_cloud_demo_v1';
+const SCHOOL_CLASSES=['الروضة','التمهيدي','الصف الأول','الصف الثاني','الصف الثالث','الصف الرابع','الصف الخامس','الصف السادس','الصف السابع','الصف الثامن','الصف التاسع','الصف العاشر','الصف الحادي عشر','الصف الثاني عشر'];
+const SCHOOL_SUBJECTS=['علوم','جغرافيا','تاريخ','علم اجتماع','إحصاء','تربية وطنية','فيزياء حرارية','فيزياء ميكانيكية','قرآن كريم','تربية إسلامية','لغة عربية','لغة إنجليزية','دراسات إسلامية','دراسات أدبية','رياضيات','أحياء','رسم','تقنية معلومات','رياضة','تربية فنية','موسيقى','كيمياء','فيزياء كهربائية','فلسفة','علم نفس','نحو','كتابة وتعبير','إملاء','قراءة ونصوص'];
+const defaultState={school:{name:'مدرسة الريف الجديد للتعليم الخاص',start:'08:30',late:'10:00',timezone:'Africa/Tripoli',year:'2026-2027'},students:[],attendance:[],teachers:[],behavior:[],grades:[],notifications:[],archives:[],audit:[]};
+
+function normalizeClassName(value){
+ let v=String(value||'').trim().replace(/\s+/g,' ');
+ if(!v)return '';
+ v=v.replace(/^الصف\s*/,'').trim();
+ const aliases={'روضة':'الروضة','رياض الأطفال':'الروضة','رياض الاطفال':'الروضة','تمهيدي':'التمهيدي','الأول':'الأول','اول':'الأول','الثاني':'الثاني','الثالث':'الثالث','الرابع':'الرابع','الخامس':'الخامس','السادس':'السادس','سابع':'السابع','ثامن':'الثامن','تاسع':'التاسع','عاشر':'العاشر','الحادي عشر':'الحادي عشر','الثاني عشر':'الثاني عشر'};
+ if(v==='الروضة'||v==='التمهيدي')return v;
+ let m=v.match(/^(الأول|اول|الثاني|الثالث|الرابع|الخامس|السادس|سابع|ثامن|تاسع|عاشر|الحادي عشر|الثاني عشر)$/);
+ if(m)return 'الصف '+(aliases[m[1]]||m[1]);
+ return SCHOOL_CLASSES.find(c=>c===value.trim())||value.trim();
+}
+
+function loadState(){
+ try{
+  let s=JSON.parse(localStorage.getItem(KEY));
+  if(!s||!s.students)return structuredClone(defaultState);
+  let out={...structuredClone(defaultState),...s};
+  out.students=out.students.map(x=>({...x,className:normalizeClassName(x.className)}));
+  out.grades=Array.isArray(out.grades)?out.grades:[];
+  out.audit=Array.isArray(out.audit)?out.audit:[];
+  return out;
+ }catch(e){return structuredClone(defaultState)}
+}
+
+let state=loadState();
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function today(){let d=new Date();return new Intl.DateTimeFormat('en-CA',{timeZone:state.school?.timezone||'Africa/Tripoli',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function activeStudents(){return state.students.filter(s=>s.active!==false)}
+function audit(action,detail){state.audit.unshift({action,detail,at:new Date().toISOString()});state.audit=state.audit.slice(0,100)}
+function gradeStudentFromInput(value){
+ let v=String(value||'').trim();
+ return activeStudents().find(s=>v===s.name||v===s.id||v===`${s.name} — ${s.className}`)||
+ activeStudents().find(s=>s.name.toLowerCase()===v.toLowerCase())||null;
+}
+function gradeValue(v){return v===null||v===undefined||v===''?'—':esc(v)}
+function gradeTotal(g){return [g.exam1,g.exam2,g.exam3].reduce((sum,v)=>sum+(v===null||v===undefined||v===''?0:Number(v)),0)}
+
+function populateControls(){
+ document.getElementById('schoolBrand').textContent=state.school?.name||'سحابة المدرسة';
+ document.getElementById('gradeStudentOptions').innerHTML=activeStudents().map(s=>`<option value="${esc(s.name)} — ${esc(s.className)}"></option>`).join('');
+ const subjSelect=document.getElementById('gradeSubject');
+ const currentSubj=subjSelect.value;
+ subjSelect.innerHTML='<option value="">اختر المادة</option>'+SCHOOL_SUBJECTS.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+ if(currentSubj)subjSelect.value=currentSubj;
+}
+
+function renderGradesTable(){
+ const tbody=document.getElementById('gradesTableBody');
+ tbody.innerHTML=state.grades.slice().reverse().map(g=>`<tr><td>${esc(g.studentName)}</td><td>${esc(g.subject)}</td><td>${esc(g.month)}</td><td>${g.status==='absent'?'غائب – لا يوجد اختبار':'أدى الاختبار'}</td><td>${gradeValue(g.exam1)}</td><td>${gradeValue(g.exam2)}</td><td>${gradeValue(g.exam3)}</td><td><b>${gradeTotal(g)}</b></td></tr>`).join('')||'<tr><td colspan="8" class="empty">لا توجد نتائج مسجلة</td></tr>';
+}
+
+function saveGrade(){
+ let search=document.getElementById('gradeStudentSearch').value.trim(),
+     s=gradeStudentFromInput(search),
+     subject=document.getElementById('gradeSubject').value,
+     month=document.getElementById('gradeMonth').value.trim(),
+     status=document.getElementById('gradeStatus').value,
+     raw=[1,2,3].map(n=>document.getElementById('grade'+n).value.trim()),
+     vals=raw.map(v=>v===''?null:Number(v));
+ if(!s){toast('اكتب اسم الطالب واختره من نتائج البحث');return}
+ if(!subject||!month){toast('اختر المادة واكتب الشهر الدراسي');return}
+ if(status==='present'&&vals.every(v=>v===null)){toast('أدخل درجة اختبار واحد على الأقل أو اختر أن الطالب غائب');return}
+ if(status==='absent')vals=[null,null,null];
+ if(vals.some(v=>v!==null&&(!Number.isFinite(v)||v<0))){toast('تأكد من صحة الدرجات المدخلة');return}
+ let rec={id:'G-'+Date.now(),studentId:s.id,studentName:s.name,className:s.className,subject,month,status,exam1:vals[0],exam2:vals[1],exam3:vals[2],date:today()};
+ state.grades.push(rec);
+ audit('إضافة نتيجة اختبار',s.name+' — '+subject);
+ save();
+ renderGradesTable();
+ [1,2,3].forEach(n=>document.getElementById('grade'+n).value='');
+ toast('تم حفظ النتيجة في خاناتها الصحيحة');
+}
+
+window.addEventListener('storage',()=>{state=loadState();populateControls();renderGradesTable()});
+populateControls();
+renderGradesTable();
+</script>
+</body>
+</html>
